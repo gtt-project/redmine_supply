@@ -1,25 +1,10 @@
-class SupplyItem < (defined?(ApplicationRecord) == 'constant' ? ApplicationRecord : ActiveRecord::Base)
-
-  class Unit
-    def self.all
-      Hash[
-        YAML.load(IO.read(Rails.root.join "plugins/redmine_supply/config/units.yml"))["units"].map.with_index do |unit, idx|
-          [unit.to_sym, idx + 1]
-        end
-      ]
-    end
-  end
-
-  enum unit: Unit.all
-end
-
 class MigrateUnits < ActiveRecord::Migration[5.2]
   def up
     if cf = RedmineSupply.unit_cf
       SupplyItem.find_each do |i|
-        if unit = i.unit.presence
+        if unit = unit_names[i.unit]
           unless cf.possible_values.include? unit
-            cf.possible_values << unit.dup
+            cf.possible_values += [unit]
             cf.save
           end
 
@@ -29,5 +14,14 @@ class MigrateUnits < ActiveRecord::Migration[5.2]
 
       cf.update_column :is_required, true
     end
+  end
+
+  private
+
+  # The unit column holds the place of the unit in units.yml, counted from 1.
+  def unit_names
+    @unit_names ||= YAML.load(
+      IO.read(Rails.root.join("plugins/redmine_supply/config/units.yml"))
+    )["units"].each.with_index(1).to_h { |unit, idx| [idx, unit] }
   end
 end
