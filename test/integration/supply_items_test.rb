@@ -60,6 +60,8 @@ class SupplyItemsTest < Redmine::IntegrationTest
     get '/projects/ecookbook/supply_items/new'
     assert_response :success
     assert_select 'input[id=supply_item_stock]', count: 1
+    # Redmine's preview only finds text areas with this class
+    assert_select 'textarea#supply_item_description.wiki-edit', count: 1
 
 
     assert_difference 'SupplyItem.count' do

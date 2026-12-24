@@ -10,7 +10,7 @@
   <% f.object.visible_custom_field_values.each do |value| %>
     <p><%= custom_field_tag_with_label :supply_item, value %></p>
   <% end %>
-  <p><%= f.text_area :description, label: l(:field_supply_item_description), rows: 10 %></p>
+  <p><%= f.text_area :description, label: l(:field_supply_item_description), rows: 10, class: 'wiki-edit' %></p>
 </div>
 
 <%= wikitoolbar_for 'supply_item_description' %>
