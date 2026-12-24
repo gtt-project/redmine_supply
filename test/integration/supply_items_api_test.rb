@@ -48,7 +48,7 @@ class SupplyItemsApiTest < Redmine::ApiTest::Base
     assert_response :created
     assert_equal 'application/xml', @response.media_type
 
-    item = SupplyItem.order(:created_at).last
+    item = SupplyItem.order(:id).last
     assert_equal @project, item.project
     assert_equal 'test', item.name
     assert_equal 3, item.stock

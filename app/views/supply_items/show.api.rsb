@@ -8,7 +8,7 @@ api.supply_item do
   render_api_custom_values @supply_item.visible_custom_field_values, api
 
   api.array :history do
-    @supply_item.journals.order(:created_at).each do |j|
+    @supply_item.journals.order(:created_at, :id).each do |j|
       api.journal do
         api.type j.type
         api.comment j.comment

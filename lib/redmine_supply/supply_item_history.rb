@@ -41,7 +41,7 @@ module RedmineSupply
     end
 
     def journals
-      journals = scope.order(created_at: :desc).
+      journals = scope.order(created_at: :desc, id: :desc).
         offset(paginator.offset).
         limit(paginator.per_page)
       journals.to_a.map{|j| HistoryItem.new j}

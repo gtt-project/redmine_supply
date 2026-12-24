@@ -10,6 +10,7 @@ module RedmineSupply
     RedmineSupply::Patches::ProjectPatch.apply
     RedmineSupply::Patches::CustomFieldsHelperPatch.apply
 
+    ApplicationController.send :helper, :supply_icons
     IssuesController.send :helper, :supply_items
   end
 
