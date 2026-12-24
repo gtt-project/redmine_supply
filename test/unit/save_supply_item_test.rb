@@ -53,7 +53,7 @@ class SaveSupplyItemTest < ActiveSupport::TestCase
     i.reload
     assert_equal 15, i.stock
 
-    assert j = i.journals.order(created_at: :desc).first
+    assert j = i.journals.order(created_at: :desc, id: :desc).first
     assert j.is_a?(SupplyItemUpdate)
     assert_equal 10, j.change
   end
