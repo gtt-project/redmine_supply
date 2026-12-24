@@ -25,9 +25,11 @@ class ResourceItemsController < ApplicationController
     )
     if r.item_saved?
       if params[:continue]
-        redirect_to new_project_resource_item_path(
-          @project,
-          resource_item: { category_id: r.item.category_id }
+        redirect_to(
+          action: 'new', project_id: @project,
+          resource_class.model_name.param_key => {
+            category_id: r.item.category_id
+          }
         )
       else
         redirect_to_index

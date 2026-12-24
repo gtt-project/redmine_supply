@@ -60,6 +60,38 @@ class AssetResourceItemsTest < Redmine::IntegrationTest
 
   end
 
+  def test_create_and_continue_opens_a_new_form_with_the_same_category
+    cat = ResourceCategory.generate! project: @project, name: 'both'
+    cat.update! for_assets: true, for_humans: true
+    Role.find(1).add_permission! :manage_resource_items
+    log_user 'jsmith', 'jsmith'
+
+    assert_difference 'Asset.count' do
+      post '/projects/ecookbook/asset_resource_items', params: {
+        asset: { name: 'test', category_id: cat.id }, continue: '1'
+      }
+    end
+    assert_response :redirect
+    assert_equal '/projects/ecookbook/asset_resource_items/new', URI(response.location).path
+
+    follow_redirect!
+    assert_response :success
+    assert_select 'input#asset_name:not([value])'
+    assert_select 'select#asset_category_id option[selected]', text: 'both'
+  end
+
+  def test_create_and_continue_without_category
+    Role.find(1).add_permission! :manage_resource_items
+    log_user 'jsmith', 'jsmith'
+
+    post '/projects/ecookbook/asset_resource_items', params: {
+      asset: { name: 'test' }, continue: '1'
+    }
+    follow_redirect!
+    assert_response :success
+    assert_select 'input#asset_name'
+  end
+
   def test_autocomplete
     Asset.create! project: @project, category: @cat, name: 'some asset'
     Human.create! project: @project, category: @cat, name: 'some human'
