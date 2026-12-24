@@ -7,7 +7,7 @@
   <p>
     <label><%= l(:label_supply_item_plural) %></label>
     <span class="add_supply_items">
-      <%= link_to l(:label_add_supply_items),
+      <%= link_to supply_icon('add', l(:label_add_supply_items)),
         new_issue_supply_item_path(@project),
         class: 'icon icon-add-bullet',
         remote: true,
@@ -28,7 +28,7 @@
     <p class="asset_resources">
       <label><%= l(:label_asset_resource_item_plural) %></label>
       <span class="add_resource_items">
-        <%= link_to l(:label_add_issue_resource_items),
+        <%= link_to supply_icon('add', l(:label_add_issue_resource_items)),
           new_project_issue_resource_item_path(@project,
                                                issue_id: @issue.id, type: 'Asset'),
           class: 'icon icon-add-bullet',
@@ -43,7 +43,7 @@
   <p>
     <label><%= l(:label_human_resource_item_plural) %></label>
     <span class="add_resource_items">
-      <%= link_to l(:label_add_issue_resource_items),
+      <%= link_to supply_icon('add', l(:label_add_issue_resource_items)),
         new_project_issue_resource_item_path(@project,
                                              issue_id: @issue.id, type: 'Human'),
         class: 'icon icon-add-bullet',

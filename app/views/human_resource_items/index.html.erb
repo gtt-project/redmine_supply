@@ -1,7 +1,7 @@
 <% categories_present = ResourceCategory.for_humans.where(project: @project).any? %>
 <div class="contextual">
 <% if User.current.allowed_to? :manage_resource_items, @project %>
-  <%= link_to l(:label_human_resource_item_new), new_project_human_resource_item_path(@project), class: 'icon icon-add' %>
+  <%= link_to supply_icon('add', l(:label_human_resource_item_new)), new_project_human_resource_item_path(@project), class: 'icon icon-add' %>
 <% end %>
 </div>
 

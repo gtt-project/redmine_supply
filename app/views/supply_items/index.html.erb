@@ -1,6 +1,6 @@
 <% if User.current.allowed_to? :manage_supply_items, @project %>
   <div class="contextual">
-    <%= link_to l(:label_supply_item_new), new_project_supply_item_path(@project), class: 'icon icon-add' %>
+    <%= link_to supply_icon('add', l(:label_supply_item_new)), new_project_supply_item_path(@project), class: 'icon icon-add' %>
   </div>
 <% end %>
 <%= title l(:label_supply_item_plural) %>

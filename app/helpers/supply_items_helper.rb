@@ -19,7 +19,8 @@ module SupplyItemsHelper
                          issue_supply_item.quantity, id: id, step: 0.1),
         content_tag(:span, supply_item.unit_name, class: 'unit'),
       ]
-      tags << link_to('', '#', class: 'icon icon-del') if deletable
+      tags << link_to(supply_icon('del', l(:button_delete), icon_only: true), '#',
+                class: 'icon icon-del', title: l(:button_delete)) if deletable
       tags << hidden_field_tag('issue[issue_supply_items_attributes][][supply_item_id]',  supply_item.id)
       unless issue_supply_item.new_record?
         tags << hidden_field_tag(

@@ -31,7 +31,8 @@ module ResourceItemsHelper
     content_tag :p, id: dom_id(resource_item), class: 'issue_resource_item_wrap' do
       safe_join([
         content_tag(:span, resource_item.name),
-        link_to('', '#', class: 'icon icon-del'),
+        link_to(supply_icon('del', l(:button_delete), icon_only: true), '#',
+                class: 'icon icon-del', title: l(:button_delete)),
         hidden_field_tag('issue[issue_resource_items_attributes][][resource_item_id]',  resource_item.id),
         hidden_field_tag('issue[issue_resource_items_attributes][][id]',
                          issue_resource_item.id),
